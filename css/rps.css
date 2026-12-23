@@ -1,0 +1,215 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #0b5180;
+    --blue-2: #0c6eaa;
+    --sky: #38bdf8;
+    --gold: #ffb020;
+    --red: #ff5c5c;
+    --green: #86efac;
+    --panel: #0d0d0d;
+    --line: #1c1c1c;
+    --muted: #9ca3af;
+}
+
+html {
+    background: #000;
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue-2) #000;
+}
+
+body {
+    margin: 0;
+    padding: 84px 20px 20px;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #fff;
+    background: #000;
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 12px;
+    color: var(--blue-2);
+    letter-spacing: 2px;
+    font-size: 2rem;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Шапка */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #000;
+    border-bottom: 3px solid #0b5180;
+    box-shadow: 0 4px 16px rgba(11, 81, 128, 0.45);
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    height: 64px;
+}
+
+.logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: #0c6eaa;
+    letter-spacing: 2px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.logo:hover {
+    color: #ffffff;
+}
+
+header nav {
+    position: static;
+    height: auto;
+    width: auto;
+    opacity: 1;
+    visibility: visible;
+    background: none;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+header nav a:hover {
+    color: #0c6eaa;
+}
+
+header nav a.active {
+    color: #ffffff;
+    border-color: #0b5180;
+}
+
+/* Кнопки і поля */
+
+button {
+    min-width: 170px;
+    min-height: 48px;
+    margin: 8px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--blue-2), var(--blue));
+    color: #ffffff;
+    font: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button:hover {
+    filter: brightness(1.15);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+select {
+    font: inherit;
+    padding: 6px 10px;
+    margin-left: 6px;
+    border-radius: 8px;
+    background: var(--panel);
+    color: #fff;
+    border: 1px solid var(--blue);
+}
+
+.options {
+    margin: 10px 0;
+    color: #9ca3af;
+}
+
+.speed-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.speed-toggle_checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--blue-2);
+    cursor: pointer;
+}
+
+/* Вибір */
+
+.choices button {
+    min-width: 110px;
+    min-height: 70px;
+    font-size: 2.2rem;
+    background: #0d0d0d;
+    border: 1px solid #1c1c1c;
+    color: #fff;
+}
+
+.choices button:hover {
+    background: linear-gradient(135deg, var(--blue-2), var(--blue));
+}
+
+#round {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 20px 0 8px;
+    min-height: 2em;
+    color: #084a66;
+}
+
+#result {
+    color: #0c6eaa;
+    font-weight: 700;
+    min-height: 1.5em;
+}
+
+#score {
+    color: #084a66;
+    font-size: 1.2rem;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+}

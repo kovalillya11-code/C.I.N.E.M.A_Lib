@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Камінь, ножиці, папір</title>
+    <link rel="stylesheet" href="./css/rps.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a class="logo" href="/index.html">C.I.N.E.M.A</a>
+            <nav aria-label="Основна навігація">
+                <ul>
+                    <li><a href="/game.html" data-page="game">Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <h1>Камінь, ножиці, папір</h1>
+
+    <p id="score">Ви: 0 · Бот: 0</p>
+
+    <div class="choices">
+        <button data-c="r" title="Камінь">✊</button>
+        <button data-c="p" title="Папір">✋</button>
+        <button data-c="s" title="Ножиці">✌️</button>
+    </div>
+
+    <div id="round"></div>
+    <p id="result" class="hint"></p>
+
+    <div class="options">
+        <label class="speed-toggle">Раундів до перемоги
+            <select id="rounds">
+                <option value="1">1</option>
+                <option value="3" selected>3</option>
+                <option value="5">5</option>
+                <option value="7">7</option>
+                <option value="10">10</option>
+            </select>
+        </label>
+        <label class="speed-toggle"><input type="checkbox" id="sound" class="speed-toggle_checkbox" checked>
+            Звук</label>
+    </div>
+
+    <div>
+        <button id="reset">Скинути рахунок</button>
+    </div>
+
+    <script src="./js/rps.js"></script>
+    <script src="./js/transition.js"></script>
+    <script src="./js/snow.js"></script>
+</body>
+
+</html>

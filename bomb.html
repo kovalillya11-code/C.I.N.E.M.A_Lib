@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сапер-реакція</title>
+  <link rel="stylesheet" href="css/style_bom.css">
+</head>
+<body class="page-enter">
+  <header>
+    <div class="container header-row">
+      <a class="logo" href="index.html">C.I.N.E.M.A</a>
+      <nav aria-label="Основна навігація">
+        <a href="game.html" data-pag="game">Назад</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1 class="title">Сапер-реакція</h1>
+    <p class="lead">Розмінуй бомбу вчасно. Кожен раунд складніший за попередній. Скільки раундів ти переживеш?</p>
+
+    <div class="stats">
+      <div class="stat">
+        <small>Раунд</small>
+        <strong id="round">1</strong>
+      </div>
+      <div class="stat" id="record-stat">
+        <small>Рекорд</small>
+        <strong id="record">0</strong>
+      </div>
+    </div>
+
+    <div id="field" class="field">
+      <div class="fuse-bar" aria-hidden="true"><span id="fuse" class="fuse-fill"></span></div>
+      <div id="flash" class="flash" aria-hidden="true"></div>
+
+      <div id="bomb" class="bomb">
+        <div class="bomb-body">
+          <span class="bomb-icon" aria-hidden="true">💣</span>
+          <span id="sparks" class="sparks" aria-hidden="true"></span>
+        </div>
+        <span id="timer" class="bomb-timer">5.0</span>
+      </div>
+
+      <button id="defuse-btn" class="defuse-btn" type="button" hidden>
+        Розмінувати
+        <span id="defuse-life" class="defuse-life" aria-hidden="true"></span>
+      </button>
+
+      <p id="message" class="message" aria-live="polite"></p>
+    </div>
+
+    <div class="actions">
+      <button id="start-btn" class="start-btn" type="button">Старт</button>
+    </div>
+
+    <!-- <a class="btn-link back" href="forecast.html">← Назад до прогнозу</a> -->
+  </main>
+
+  <script src="js/bomb.js"></script>
+  <script src="js/transition.js"></script>
+  <script src="./js/snow.js"></script>
+</body>
+</html>

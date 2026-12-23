@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>C.I.N.E.M.A</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="./image/logo_transparent.png">
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <a class="logo" href="#books">C.I.N.E.M.A</a>
+      <nav>
+        <ul>
+          <li><a href="#books" data-page="books">Книги</a></li>
+          <li><a href="#visitors" data-page="visitors">Відвідувачі</a></li>
+          <li><a href="#cards" data-page="cards">Картки</a></li>
+          <li><a href="#stats" data-page="stats">Статистика</a></li>
+          <li><a href="game.html" data-page="game">Ігри</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content" id="app"></main>
+
+  <!-- ШАБЛОНИ -->
+
+  <!-- Порожній рядок таблиці -->
+  <template id="tpl-empty">
+    <tr>
+      <td></td>
+    </tr>
+  </template>
+
+  <!-- Книги: список -->
+  <template id="tpl-books">
+    <div>
+      <h2 class="section-title">Книги</h2>
+      <div class="books-head">
+        <span class="books-count"></span>
+        <a class="btn-link btn-primary" href="#books/new">+ Додати книгу</a>
+      </div>
+      <div class="toolbar books-toolbar">
+        <input id="bookQ" placeholder="Пошук: назва, автор, видавництво, жанр">
+        <select id="bookGenre">
+          <option value="">Жанр</option>
+        </select>
+        <select id="bookStatus">
+          <option value="">Статус</option>
+          <option value="in">В наявності</option>
+          <option value="out">Немає</option>
+        </select>
+        <select id="bookSort">
+          <option value="id">За ID</option>
+          <option value="title">За назвою</option>
+          <option value="author">За автором</option>
+          <option value="copies">За кількістю</option>
+        </select>
+        <div class="view-toggle">
+          <button type="button" class="btn-link" data-view="grid" title="Картки">▦</button>
+          <button type="button" class="btn-link" data-view="list" title="Список">☰</button>
+        </div>
+      </div>
+
+      <div id="bookGrid" class="book-grid"></div>
+
+      <div class="table-wrap" id="bookListWrap" hidden>
+        <table class="bookings-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Обкладинка</th>
+              <th>Назва</th>
+              <th>Автор</th>
+              <th>Видавництво</th>
+              <th>Жанр</th>
+              <th>Рік</th>
+              <th>Сторінок</th>
+              <th>Примірників</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="bookRows"></tbody>
+        </table>
+      </div>
+
+      <div id="bookPager" class="pager"></div>
+    </div>
+  </template>
+
+  <!-- Книги: картка -->
+  <template id="tpl-book-card">
+    <article class="book-card">
+      <div class="bc-cover">
+        <img class="bc-bg" alt="" hidden>
+        <img class="bc-img" alt="" hidden>
+        <span class="bc-fallback"></span>
+      </div>
+      <div class="bc-body">
+        <h3 class="bc-title"></h3>
+        <p class="bc-author"></p>
+        <span class="bc-tag"></span>
+        <span class="bc-stock"></span>
+      </div>
+      <div class="bc-foot">
+        <a class="btn-link edit">Змінити</a>
+        <span class="bc-id"></span>
+        <button class="btn-danger del" title="Видалити">🗑</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="tpl-book-row">
+    <tr>
+      <td class="c-id"></td>
+      <td><img class="c-cover" alt="" hidden></td>
+      <td class="c-title"></td>
+      <td class="c-author"></td>
+      <td class="c-publisher"></td>
+      <td class="c-genre"></td>
+      <td class="c-year"></td>
+      <td class="c-pages"></td>
+      <td class="c-copies"></td>
+      <td>
+        <a class="btn-link edit">Змінити</a>
+        <button class="btn-danger del">Видалити</button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Книги: форма створення і зміна -->
+  <template id="tpl-book-form">
+    <div>
+      <h2 class="section-title"></h2>
+      <form class="add-form">
+        <div class="errors" hidden></div>
+        <label><span>Назва</span><input name="title"></label>
+        <label><span>Ім'я автора</span><input name="author"></label>
+        <label><span>Назва видавництва</span><input name="publisher"></label>
+        <label><span>Жанр (необов’язково)</span><input name="genre" list="genreList"
+            placeholder="напр. роман, фантастика"><datalist id="genreList">
+            <option value="Роман">
+            <option value="Фантастика">
+            <option value="Детектив">
+            <option value="Пригоди">
+            <option value="Наукова література">
+            <option value="Поезія">
+          </datalist></label>
+        <label><span>Рік видавництва</span><input name="year" type="number" min="0"></label>
+        <label><span>Кількість сторінок</span><input name="pages" type="number" min="0"></label>
+        <label><span>Кількість примірників</span><input name="copies" type="text" inputmode="decimal"
+            placeholder="напр. 5,5 мільйона, 2 тисячі, 300"></label>
+        <label><span>Посилання на зображення (необов’язково)</span><input name="cover" type="url"
+            placeholder="https://… (можна .jpg, .png, .gif)"></label>
+        <label><span>Опис (необов’язково)</span><textarea name="description" rows="5"></textarea></label>
+        <img class="cover-preview" alt="Попередній перегляд обкладинки" hidden>
+        <div class="form-actions">
+          <button type="submit">Зберегти</button>
+          <a class="btn-link" href="#books">Скасувати</a>
+        </div>
+      </form>
+    </div>
+  </template>
+
+  <!-- Відвідувачі: список -->
+  <template id="tpl-visitors">
+    <div>
+      <h2 class="section-title">Відвідувачі</h2>
+      <div class="toolbar">
+        <a class="btn-link" href="#visitors/new">+ Додати відвідувача</a>
+        <input id="visitorQ" placeholder="Пошук: ім'я або телефон">
+        <select id="visitorSort">
+          <option value="id">За ID</option>
+          <option value="name">За ім'ям</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="bookings-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>ПІБ</th>
+              <th>Телефон</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="visitorRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-visitor-row">
+    <tr>
+      <td class="c-id"></td>
+      <td class="c-name"></td>
+      <td class="c-phone"></td>
+      <td><a class="btn-link edit">Змінити</a></td>
+    </tr>
+  </template>
+
+  <!-- Відвідувачі: форма -->
+  <template id="tpl-visitor-form">
+    <div>
+      <h2 class="section-title"></h2>
+      <form class="add-form">
+        <div class="errors" hidden></div>
+        <label><span>ПІБ</span><input name="name"></label>
+        <label><span>Телефон</span><input name="phone" placeholder="050 123-45-67"></label>
+        <div class="form-actions">
+          <button type="submit">Зберегти</button>
+          <a class="btn-link" href="#visitors">Скасувати</a>
+        </div>
+      </form>
+    </div>
+  </template>
+
+  <!-- Картки: список -->
+  <template id="tpl-cards">
+    <div>
+      <h2 class="section-title">Картки</h2>
+      <div class="toolbar">
+        <a class="btn-link" href="#cards/new">+ Видати книгу</a>
+        <input id="cardQ" placeholder="Пошук за ім'ям відвідувача">
+      </div>
+      <div class="table-wrap">
+        <table class="bookings-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Відвідувач</th>
+              <th>Книга</th>
+              <th>Дата видачі</th>
+              <th>Дата повернення</th>
+            </tr>
+          </thead>
+          <tbody id="cardRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-card-row">
+    <tr>
+      <td class="c-id"></td>
+      <td class="c-visitor"></td>
+      <td class="c-book"></td>
+      <td class="c-issued"></td>
+      <td>
+        <span class="c-returned"></span>
+        <button class="btn-link ret" title="Повернути">￣へ￣ </button>
+      </td>
+    </tr>
+  </template>
+
+  <!-- Картки: форма видачі -->
+  <template id="tpl-card-form">
+    <div>
+      <h2 class="section-title">Нова картка</h2>
+      <form class="add-form">
+        <div class="errors" hidden></div>
+        <label><span>Відвідувач</span>
+          <select name="visitorId"></select>
+        </label>
+        <label><span>Книга</span>
+          <select name="bookId"></select>
+        </label>
+        <div class="form-actions">
+          <button type="submit">Видати</button>
+          <a class="btn-link" href="#cards">Скасувати</a>
+        </div>
+      </form>
+    </div>
+  </template>
+
+  <!-- Статистика -->
+  <template id="tpl-stats">
+    <div>
+      <h2 class="section-title">Статистика</h2>
+      <div id="statBlocks"></div>
+      <div class="chart-box"><canvas id="visitorsChart"></canvas></div>
+    </div>
+  </template>
+
+  <template id="tpl-stat-block">
+    <div class="stat-block">
+      <h3 class="section-title"></h3>
+      <div class="table-wrap">
+        <table class="bookings-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th class="label"></th>
+              <th>Видач</th>
+            </tr>
+          </thead>
+          <tbody class="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <template id="tpl-stat-row">
+    <tr>
+      <td class="n"></td>
+      <td class="name"></td>
+      <td class="count"></td>
+    </tr>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="./js/transition.js"></script>
+  <script src="./js/snow.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,101 @@
+.guess-box {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 24px;
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+  border-top: 2px solid #0b5180;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.guess-box h2 {
+  color: #0c6eaa;
+  margin-top: 0;
+}
+
+.guess-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.guess-row input {
+  width: 120px;
+  text-align: center;
+  font-size: 1.2rem;
+}
+
+.hint-text {
+  min-height: 28px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.stats-text {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #000;
+  border-bottom: 3px solid #0b5180;
+  box-shadow: 0 4px 16px rgba(11, 81, 128, 0.45);
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  height: 64px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #0c6eaa;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.logo:hover {
+  color: #ffffff;
+}
+
+header nav {
+  position: static;
+  height: auto;
+  width: auto;
+  opacity: 1;
+  visibility: visible;
+  background: none;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+header nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}

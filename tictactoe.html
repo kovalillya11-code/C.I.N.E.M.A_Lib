@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хрестики-нолики</title>
+    <link rel="stylesheet" href="./css/tictactoe.css">
+</head>
+
+<body>
+    <header>
+        <div class="container"><a class="logo" href="/index.html">C.I.N.E.M.A</a>
+            <nav aria-label="Основна навігація">
+                <ul>
+                    <li><a href="/game.html" data-page="game">Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Хрестики-нолики</h1>
+    <div class="board-wrap" style="position:relative;width:fit-content;margin:20px auto;">
+        <div id="board" class="board" style="grid-template-columns:repeat(3,100px)"></div>
+        <svg id="strike" class="strike" viewBox="0 0 316 316" preserveAspectRatio="none"></svg>
+    </div>
+    <p id="status" class="msg"></p>
+    <div class="btn-wrap"><button id="reset">Нова гра</button></div>
+    <script src="./js/tictactoe.js"></script>
+    <script src="./js/transition.js"></script>
+    <script src="./js/snow.js"></script>
+</body>
+
+</html>

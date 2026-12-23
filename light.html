@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Світлофор</title>
+    <link rel="stylesheet" href="./css/light.css">
+</head>
+
+<body>
+    <header>
+        <div class="container"><a class="logo" href="/index.html">C.I.N.E.M.A</a>
+            <nav aria-label="Основна навігація">
+                <ul>
+                    <li><a href="/game.html" data-page="game">Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Світлофор</h1>
+    <p class="score">Останній час: <b id="last">–</b> мс · Найкращий: <b id="best">–</b> мс</p>
+    <div id="field" class="field"><span id="hint">Натисніть «Старт», потім чекайте зеленого</span></div>
+    <p id="status" class="msg"></p>
+    <div class="btn-wrap"><button id="start">Старт</button></div>
+    <script src="./js/light.js"></script>
+    <script src="./js/transition.js"></script>
+    <script src="./js/snow.js"></script>
+</body>
+
+</html>

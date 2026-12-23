@@ -1,0 +1,291 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box
+}
+
+:root {
+    --blue: #0b5180;
+    --blue-2: #0c6eaa;
+    --sky: #38bdf8;
+    --red: #ff5c5c;
+    --green: #86efac;
+    --panel: #0d0d0d;
+    --line: #1c1c1c;
+    --muted: #9ca3af
+}
+
+html {
+    background: #000;
+    color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: var(--blue-2) #000
+}
+
+body {
+    margin: 0;
+    padding: 84px 20px 20px;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #fff;
+    background: #000;
+    text-align: center
+}
+
+h1 {
+    margin: 0 0 12px;
+    color: var(--blue-2);
+    letter-spacing: 2px;
+    font-size: 2rem
+}
+
+a {
+    color: var(--blue-2)
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 14px
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: #000;
+    border-bottom: 3px solid var(--blue);
+    box-shadow: 0 4px 16px rgba(11, 81, 128, .45)
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    height: 64px
+}
+
+header .logo {
+    font-weight: 800;
+    font-size: 1.3rem;
+    color: var(--blue-2);
+    letter-spacing: 2px;
+    text-decoration: none
+}
+
+header .logo:hover {
+    color: #fff
+}
+
+header nav {
+    position: static;
+    height: auto;
+    width: auto;
+    opacity: 1;
+    visibility: visible;
+    background: none;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+header nav a:hover {
+    color: #0c6eaa;
+}
+
+header nav a.active {
+    color: #ffffff;
+    border-color: #0b5180;
+}
+
+
+button {
+    min-width: 170px;
+    min-height: 48px;
+    margin: 8px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--blue-2), var(--blue));
+    color: #fff;
+    font: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform .2s ease, filter .2s ease
+}
+
+button:hover {
+    filter: brightness(1.15)
+}
+
+button:active {
+    transform: scale(.97)
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+    filter: none
+}
+
+select {
+    font: inherit;
+    padding: 6px 10px;
+    margin-left: 6px;
+    border-radius: 8px;
+    background: var(--panel);
+    color: #fff;
+    border: 1px solid var(--blue)
+}
+
+.options {
+    margin: 10px 0
+}
+
+.speed-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 8px;
+    cursor: pointer;
+    font-weight: bold
+}
+
+.speed-toggle_checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--blue-2);
+    cursor: pointer
+}
+
+.msg {
+    color: #9ca3af;
+    font-weight: 700;
+    min-height: 1.5em
+}
+
+.score {
+    color: var(--sky);
+    font-size: 1.2rem
+}
+
+.big {
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--sky);
+    margin: 20px 0;
+    letter-spacing: 6px;
+    min-height: 1.2em
+}
+
+.board {
+    display: grid;
+    gap: 8px;
+    justify-content: center;
+    margin: 20px auto
+}
+
+.cell {
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--blue);
+    border-radius: 12px;
+    color: var(--sky);
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    margin: 0
+}
+
+.cell:hover:not(:disabled) {
+    background: var(--blue)
+}
+
+.cell.open {
+    background: #053150
+}
+
+.cell.done {
+    border-color: var(--green);
+    opacity: .6
+}
+
+.choices button {
+    min-width: 110px;
+    min-height: 70px;
+    font-size: 2.2rem;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-top: 2px solid var(--blue)
+}
+
+.choices button:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--blue-2), var(--blue))
+}
+
+.field {
+    position: relative;
+    width: min(90vw, 420px);
+    height: 300px;
+    margin: 20px auto;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: radial-gradient(circle at 50% 42%, rgba(11, 81, 128, .35), transparent 60%), linear-gradient(180deg, var(--panel) 0%, #000 100%);
+    overflow: hidden;
+    cursor: pointer
+}
+
+.target {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, var(--sky));
+    box-shadow: 0 0 16px var(--sky);
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+    margin: 0
+}
+
+.btn-wrap {
+    margin-top: 10px
+}
+
+@media (max-width:600px) {
+    h1 {
+        font-size: 1.6rem
+    }
+
+    .cell {
+        width: 80px;
+        height: 80px
+    }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пари</title>
+    <link rel="stylesheet" href="./css/pairs.css">
+</head>
+
+<body>
+    <header>
+        <div class="container"><a class="logo" href="/index.html">C.I.N.E.M.A</a>
+            <nav aria-label="Основна навігація">
+                <ul>
+                    <li><a href="/game.html" data-page="game">Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Пари</h1>
+    <p class="score">Ходів: <b id="moves">0</b></p>
+    <div id="board" class="board" style="grid-template-columns:repeat(4,100px)"></div>
+    <p id="status" class="msg"></p>
+    <div class="btn-wrap"><button id="reset">Нова гра</button></div>
+    <script src="./js/pairs.js"></script>
+    <script src="./js/transition.js"></script>
+    <script src="./js/snow.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1051 @@
+/* 0. База */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: #000;
+  color-scheme: dark;
+  scrollbar-width: thin;
+  scrollbar-color: #0c6eaa #000;
+}
+
+body {
+  margin: 0;
+  padding-top: 68px;
+  font-family: Arial, sans-serif;
+  background: #000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  color: #0c6eaa;
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0b5180;
+  border-radius: 6px;
+  border: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0a466b;
+}
+
+/* 1. Поля форм кнопки */
+
+select,
+input,
+textarea {
+  background: #0d0d0d;
+  color: #ffffff;
+  border: 1px solid #1c1c1c;
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+select option {
+  background: #0d0d0d;
+  color: #ffffff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #0c6eaa;
+  box-shadow: 0 0 0 2px rgba(11, 81, 128, 0.4);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+}
+
+button {
+  background: linear-gradient(135deg, #0b5180 0%, #053150 100%);
+  color: #ffffff;
+  border: 1px solid #0b5180;
+  padding: 10px 18px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s ease, background 0.3s ease, color 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #0c6eaa 0%, #0b5180 100%);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+.btn-link {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #0b5180;
+  border-radius: 4px;
+  color: #0c6eaa;
+  text-decoration: none;
+  background: linear-gradient(135deg, #0d0d0d 0%, #000 100%);
+  transition: transform 0.2s ease, background 0.3s ease, color 0.3s ease;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.btn-link:hover {
+  background: linear-gradient(135deg, #0b5180 0%, #0c6eaa 100%);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #5c0f1c 0%, #000 100%);
+  border: 1px solid #a4243b;
+  color: #ffffff;
+  padding: 8px 14px;
+  font-size: 0.95rem;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, #a4243b 0%, #5c0f1c 100%);
+}
+
+/* 2. Шапка */
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: #000;
+  border-bottom: 3px solid #0b5180;
+  box-shadow: 0 4px 16px rgba(11, 81, 128, 0.45);
+}
+
+header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  height: 64px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #0c6eaa;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.logo:hover {
+  color: #ffffff;
+}
+
+header nav {
+  position: static;
+  height: auto;
+  width: auto;
+  opacity: 1;
+  visibility: visible;
+  background: none;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+}
+
+header nav a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+header nav a:hover {
+  color: #0c6eaa;
+}
+
+header nav a.active {
+  color: #ffffff;
+  border-color: #0b5180;
+}
+
+/* 3. Основний блок і футер */
+
+.content {
+  flex: 1;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.site-footer {
+  background: #000;
+  border-top: 1px solid #0b5180;
+  padding: 30px 20px 16px;
+  color: #9ca3af;
+}
+
+.footer-copy {
+  text-align: center;
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.section-title {
+  text-align: center;
+  color: #0c6eaa;
+  font-size: 1.6rem;
+  margin: 30px 0 24px;
+}
+
+h3.section-title {
+  font-size: 1.25rem;
+  margin: 30px 0 12px;
+  text-align: left;
+}
+
+/* 4. Панель інструментів */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.toolbar input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* 5. Форми */
+
+.add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.add-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #9ca3af;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  align-self: flex-start;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.stat-block {
+  margin-bottom: 30px;
+}
+
+.errors {
+  background: linear-gradient(90deg, #0d0d0d 0%, #000 100%);
+  border: 1px solid #a4243b;
+  padding: 12px 20px;
+  border-radius: 6px;
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+.errors[hidden] {
+  display: none;
+}
+
+/* 6. Таблиці */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid #1c1c1c;
+  border-radius: 12px;
+}
+
+.bookings-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background: #0d0d0d;
+}
+
+.bookings-table th,
+.bookings-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid #1c1c1c;
+  white-space: nowrap;
+}
+
+.bookings-table th {
+  color: #0c6eaa;
+  background: #000;
+  font-weight: 700;
+}
+
+.bookings-table tr:hover td {
+  background: rgba(11, 81, 128, 0.15);
+}
+
+.bookings-table td .btn-link,
+.bookings-table td .btn-danger {
+  margin-right: 6px;
+}
+
+/* 7. Картки на головній */
+
+.stats {
+  max-width: 800px;
+  margin: 40px auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  text-align: center;
+}
+
+.stat {
+  padding: 20px;
+  border-top: 2px solid #0b5180;
+  background: #0d0d0d;
+  border-radius: 16px;
+}
+
+.counter {
+  display: block;
+  font-size: 2.6rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.stat small {
+  color: #9ca3af;
+}
+
+/* 8. Анімації */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.content>* {
+  animation: fadeUp 0.5s ease both;
+}
+
+/* 9. Адаптив */
+
+@media (max-width: 600px) {
+  header nav ul {
+    gap: 2px;
+  }
+
+  header nav a {
+    font-size: 0.85rem;
+    padding: 5px 8px;
+  }
+
+  .toolbar input {
+    min-width: 100%;
+  }
+
+  .bookings-table {
+    font-size: 0.8rem;
+  }
+}
+
+/* 10. Сітка ігор 3×3 */
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 16px;
+  width: min(90vw, 560px);
+  aspect-ratio: 1 / 1;
+  margin: 40px auto;
+}
+
+.game-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+  background: #0d0d0d;
+  color: #ffffff;
+  border: 1px solid #1c1c1c;
+  border-top: 2px solid #0b5180;
+  border-radius: 16px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.game-card:hover {
+  background: linear-gradient(135deg, #0b5180 0%, #053150 100%);
+  border-color: #0c6eaa;
+  transform: translateY(-3px);
+}
+
+.game-card.empty {
+  color: #9ca3af;
+  font-weight: 400;
+  border-style: dashed;
+}
+
+@media (max-width: 600px) {
+  .game-card {
+    font-size: 0.85rem;
+  }
+}
+
+/* 11. Обкладинки книг і спливаюче вікно */
+
+td .c-cover {
+  display: block;
+  width: 48px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #1c1c1c;
+  cursor: zoom-in;
+}
+
+.cover-preview {
+  display: block;
+  width: 160px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid #1c1c1c;
+  align-self: flex-start;
+}
+
+.book-popup {
+  position: absolute;
+  z-index: 200;
+  width: 260px;
+  max-width: calc(100vw - 20px);
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+  border-top: 2px solid #0b5180;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 10px 30px rgba(11, 81, 128, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+  transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.book-popup.show {
+  opacity: 1;
+  transform: none;
+}
+
+.book-popup-img {
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid #1c1c1c;
+}
+
+.book-popup h3 {
+  margin: 0;
+  color: #0c6eaa;
+  font-size: 1.05rem;
+}
+
+.book-popup-meta {
+  margin: 0;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.book-popup-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.book-popup button {
+  align-self: flex-end;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.chart-box {
+  position: relative;
+  height: 320px;
+  margin-bottom: 30px;
+}
+
+/* Книги картки */
+
+.books-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.books-count {
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0c6eaa 0%, #0b5180 100%);
+  border-color: #0c6eaa;
+  color: #ffffff;
+}
+
+.books-toolbar input {
+  flex: 2;
+}
+
+.books-toolbar select {
+  min-width: 140px;
+}
+
+.view-toggle {
+  display: flex;
+  gap: 6px;
+}
+
+.view-toggle button {
+  padding: 8px 12px;
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+  color: #9ca3af;
+}
+
+.view-toggle button.active {
+  color: #ffffff;
+  border-color: #0b5180;
+  background: linear-gradient(135deg, #0b5180 0%, #053150 100%);
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.empty-note {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #9ca3af;
+  padding: 40px 0;
+}
+
+.book-card {
+  display: flex;
+  flex-direction: column;
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+  border-top: 2px solid #0b5180;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease, border-color 0.3s ease;
+}
+
+.book-card:hover {
+  transform: translateY(-3px);
+  border-color: #0c6eaa;
+}
+
+.bc-cover {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-in;
+}
+
+/* розмитий фон з тієї самой зображення (якщо немає фото то немає і фона точніше немає що підставлятись) */
+.bc-bg {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  object-fit: cover;
+  filter: blur(18px) brightness(0.45);
+}
+
+.bc-img {
+  position: relative;
+  height: 88%;
+  width: auto;
+  max-width: 70%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+}
+
+.bc-fallback {
+  position: absolute;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #0c6eaa;
+}
+
+.bc-cover:has(.bc-img:not([hidden])) .bc-fallback {
+  display: none;
+}
+
+.bc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 14px 8px;
+}
+
+.bc-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #ffffff;
+}
+
+.bc-author {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.bc-tag {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 10px;
+  border: 1px solid #1c1c1c;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.bc-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 14px;
+}
+
+.bc-foot .del {
+  padding: 6px 10px;
+}
+
+.bc-stock {
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+.bc-id {
+  margin-left: auto;
+  padding: 2px 6px;
+  border: 1px solid #1c1c1c;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: #9ca3af;
+}
+
+/* пагінація */
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 30px 0 10px;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.pager .page-info {
+  margin-right: 12px;
+}
+
+.page-btn {
+  padding: 6px 12px;
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+  color: #9ca3af;
+  font-size: 0.9rem;
+}
+
+.page-btn.active {
+  color: #ffffff;
+  border-color: #0b5180;
+  background: linear-gradient(135deg, #0b5180 0%, #053150 100%);
+}
+
+@media (max-width: 600px) {
+  .book-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .bc-foot {
+    flex-wrap: wrap;
+  }
+}
+
+/* Статистика  */
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+  border-top: 2px solid #0b5180;
+  border-radius: 12px;
+}
+
+.kpi-value {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.stat-card {
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+  border-top: 2px solid #0b5180;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.stat-card-title {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  text-align: left;
+  color: #0c6eaa;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) minmax(70px, 1fr) 32px;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #1c1c1c;
+}
+
+.bar-row:last-child {
+  border-bottom: none;
+}
+
+.bar-rank {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.bar-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.bar-track {
+  height: 8px;
+  background: #1c1c1c;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #053150 0%, #2399e2 100%);
+  border-radius: 999px;
+  transition: width 0.6s ease;
+}
+
+.bar-count {
+  text-align: right;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0c6eaa;
+}
+
+.stats-row .chart-box {
+  height: 360px;
+  margin: 0;
+  padding: 16px;
+  background: #0d0d0d;
+  border: 1px solid #1c1c1c;
+  border-top: 2px solid #0b5180;
+  border-radius: 12px;
+}
+
+/* Картки видач */
+
+.cards-summary {
+  margin: -10px 0 16px;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #9ca3af;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border: 1px solid;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.badge-out {
+  color: #0c6eaa;
+  border-color: #0b5180;
+}
+
+.badge-in {
+  color: #9ca3af;
+  border-color: #1c1c1c;
+}
+
+.days {
+  margin-left: 6px;
+  font-size: 0.78rem;
+  color: #9ca3af;
+}
+
+.days.overdue {
+  padding: 1px 6px;
+  color: #ffffff;
+  background: #5c0f1c;
+  border: 1px solid #a4243b;
+  border-radius: 4px;
+}
+
+.bookings-table tr.row-overdue td:first-child {
+  box-shadow: inset 3px 0 0 #a4243b;
+}
+
+@media (max-width: 800px) {
+  .stats-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.book-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+}
+
+.book-card {
+  min-width: 0;
+}
+
+.bc-foot {
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px 12px 12px;
+}
+
+.bc-foot .btn-link {
+  padding: 6px 10px;
+}
+
+.bc-foot .del {
+  padding: 6px 8px;
+  margin-left: 0;
+}
+
+.bc-id {
+  margin-left: 0;
+}
+
+.bc-stock {
+  display: block;
+  margin-top: 2px;
+}
+
+/* Сторінка ігор */
+
+.games-page {
+    background: radial-gradient(circle at top, rgba(11, 81, 128, 0.18) 0%, transparent 60%);
+}
+
+.games-subtitle {
+    margin: -12px 0 36px;
+    text-align: center;
+    color: #9ca3af;
+}
+
+.games-grid {
+    width: 100%;
+    aspect-ratio: auto;
+    max-width: 960px;
+    margin: 0 auto 40px;
+        grid-template-columns: repeat(3, 1fr);;
+    grid-template-rows: none;
+    gap: 18px;
+}
+
+.game-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    min-height: 150px;
+    padding: 20px;
+    text-align: left;
+    font-size: 1.05rem;
+    line-height: 1.3;
+    background: linear-gradient(160deg, #0d0d0d 0%, #050505 100%);
+    border: 1px solid #1c1c1c;
+    border-top: 2px solid #0b5180;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.game-card::before {
+    content: attr(data-num);
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+    color: rgba(11, 81, 128, 0.35);
+    transition: color 0.3s ease;
+}
+
+.game-card::after {
+    content: "Грати ";
+    margin-top: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #0c6eaa;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.game-card:hover {
+    background: linear-gradient(160deg, #0b5180 0%, #053150 100%);
+    border-color: #0c6eaa;
+}
+
+.game-card:hover::before {
+    color: rgba(255, 255, 255, 0.25);
+}
+
+.game-card:hover::after {
+    opacity: 1;
+    transform: none;
+}
+
+.game-card.empty {
+    border-style: dashed;
+    color: #9ca3af;
+}
+
+.game-card.empty::after {
+    content: "Скоро";
+    opacity: 1;
+    transform: none;
+    color: #9ca3af;
+}
+
+@media (max-width: 600px) {
+    .games-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .game-card {
+        min-height: 120px;
+        padding: 16px;
+        font-size: 0.95rem;
+    }
+
+    .game-card::before {
+        font-size: 1.8rem;
+    }
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вгадай число</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/guess.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a class="logo" href="index.html">C.I.N.E.M.A</a>
+            <nav aria-label="Основна навігація">
+                <ul>
+                    <li><a href="/game.html" data-page="game">Назад</a></li>
+                </ul>
+            </nav>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <div class="guess-box">
+            <h2>Вгадай число</h2>
+            <p>Я загадав число від 1 до 100.</p>
+
+            <div class="guess-row">
+                <input type="number" id="guess" min="1" max="100" placeholder="?">
+                <button id="check">Перевірити</button>
+            </div>
+
+            <p id="hint" class="hint-text"></p>
+            <p class="stats-text">Спроб: <b id="tries">0</b> · Рекорд: <b id="best">-</b></p>
+
+            <button id="restart">Нова гра</button>
+        </div>
+    </main>
+
+    <script src="js/guess.js"></script>
+    <script src="./js/transition.js"></script>
+    <script src="./js/snow.js"></script>
+</body>
+
+</html>

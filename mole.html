@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кріт</title>
+    <link rel="stylesheet" href="./css/mole.css">
+</head>
+
+<body>
+    <header>
+        <div class="container"><a class="logo" href="/index.html">C.I.N.E.M.AY</a>
+            <nav aria-label="Основна навігація">
+                <ul>
+                    <li><a href="/game.html" data-page="game">Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Кріт</h1>
+    <p class="score">Очки: <b id="score">0</b> · Час: <b id="time">30</b> с · Рекорд: <b id="best">0</b></p>
+    <div id="holes" class="board" style="grid-template-columns:repeat(3,100px)"></div>
+    <p id="status" class="msg"></p>
+    <div class="btn-wrap"><button id="start">Старт</button></div>
+    <script src="./js/mole.js"></script>
+    <script src="./js/transition.js"></script>
+    <script src="./js/snow.js"></script>
+</body>
+
+</html>

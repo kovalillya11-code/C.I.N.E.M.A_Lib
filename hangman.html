@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Виселениця</title>
+    <link rel="stylesheet" href="./css/hangman.css">
+</head>
+
+<body>
+    <header>
+        <div class="container"><a class="logo" href="/index.html">C.I.N.E.M.A</a>
+            <nav aria-label="Основна навігація">
+                <ul>
+                    <li><a href="/game.html" data-page="game">Назад</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <h1>Виселениця</h1>
+    <p class="score">Помилок: <b id="miss">0</b> / 6</p>
+    <div class="big" id="word"></div>
+    <p id="status" class="msg"></p>
+    <div id="keys"></div>
+    <div class="btn-wrap"><button id="reset">Нова гра</button></div>
+    <script src="./js/hangman.js"></script>
+    <script src="./js/transition.js"></script>
+    <script src="./js/snow.js"></script>
+</body>
+
+</html>
